@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Neptune B2O | Verve AI Studio</title>
+  <style>
+    body { 
+      background: #0b0f1a; 
+      color: white; 
+      font-family: Arial, sans-serif; 
+      text-align: center; 
+      padding: 40px;
+    }
+    textarea { 
+      width: 80%; 
+      height: 100px; 
+      border-radius: 12px; 
+      border: none; 
+      padding: 10px; 
+      font-size: 16px; 
+    }
+    button {
+      background: #007bff;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .output {
+      margin-top: 20px;
+      width: 80%;
+      background: #111;
+      border-radius: 12px;
+      padding: 20px;
+      display: inline-block;
+      text-align: left;
+    }
+    footer {
+      margin-top: 30px;
+      color: #888;
+    }
+    footer a {
+      color: #00bfff;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>🤖 Neptune B2O</h1>
+  <p>by <b>Verve AI Studio</b></p>
+
+  <textarea id="prompt" placeholder="Ask me anything..."></textarea><br>
+  <button onclick="askAI()">Send</button>
+
+  <div class="output" id="response"></div>
+
+  <footer>
+    <p>© 2025 Verve AI Studio | <a href="https://claude.ai/public/artifacts/e9b3e26d-d5e4-4844-8268-4784cda6796a">Visit Website</a></p>
+  </footer>
+
+  <script>
+    async function askAI() {
+      const prompt = document.getElementById('prompt').value;
+      const res = await fetch('/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt })
+      });
+      const data = await res.json();
+      document.getElementById('response').innerText = data.response || data.error;
+    }
+  </script>
+</body>
+</html>
